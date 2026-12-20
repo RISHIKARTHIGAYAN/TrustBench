@@ -1,0 +1,194 @@
+/* TrustBench global foundation — tokens, reset, base typography */
+
+:root {
+  color-scheme: dark;
+
+  /* Canvas & surfaces */
+  --tb-canvas: #060a12;
+  --tb-canvas-deep: #04070d;
+  --tb-surface-1: #0a111d;
+  --tb-surface-2: #0e1726;
+  --tb-surface-3: #131f31;
+  --tb-surface-4: #18263b;
+
+  /* Lines */
+  --tb-line: rgba(148, 163, 184, 0.14);
+  --tb-line-strong: rgba(148, 163, 184, 0.24);
+  --tb-line-accent: rgba(53, 214, 196, 0.3);
+
+  /* Text */
+  --tb-text: #e9eef7;
+  --tb-text-secondary: #a3b1c6;
+  --tb-text-muted: #71809a;
+
+  /* Accents */
+  --tb-accent: #35d6c4;
+  --tb-accent-strong: #6ff0e0;
+  --tb-cyan: #4cc9f0;
+  --tb-accent-soft: rgba(53, 214, 196, 0.12);
+  --tb-cyan-soft: rgba(76, 201, 240, 0.12);
+
+  /* Semantic */
+  --tb-good: #34d399;
+  --tb-good-soft: rgba(52, 211, 153, 0.12);
+  --tb-warn: #f5b544;
+  --tb-warn-soft: rgba(245, 181, 68, 0.12);
+  --tb-bad: #f87171;
+  --tb-bad-soft: rgba(248, 113, 113, 0.12);
+
+  /* Radii */
+  --tb-radius-xs: 6px;
+  --tb-radius-sm: 8px;
+  --tb-radius-md: 12px;
+  --tb-radius-lg: 16px;
+  --tb-radius-xl: 22px;
+
+  /* Elevation */
+  --tb-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 18px 44px -34px rgba(0, 0, 0, 0.95);
+  --tb-shadow-pop:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 28px 70px -30px rgba(0, 0, 0, 0.9);
+  --tb-shadow-accent:
+    0 0 0 1px rgba(53, 214, 196, 0.16),
+    0 18px 44px -28px rgba(53, 214, 196, 0.32);
+
+  /* Type */
+  --tb-font-sans:
+    "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  --tb-font-mono:
+    "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Legacy aliases referenced by existing section inline styles */
+  --bg-canvas: var(--tb-canvas);
+  --bg-surface: var(--tb-surface-1);
+  --bg-elevated: var(--tb-surface-3);
+  --border-subtle: var(--tb-line);
+  --text-primary: var(--tb-text);
+  --text-secondary: var(--tb-text-secondary);
+  --accent: var(--tb-accent);
+  --accent-muted: var(--tb-accent-soft);
+  --good: var(--tb-good);
+  --warn: var(--tb-warn);
+  --bad: var(--tb-bad);
+  --radius-sm: var(--tb-radius-sm);
+  --radius-md: var(--tb-radius-md);
+  --radius-lg: var(--tb-radius-lg);
+  --shadow-card: var(--tb-shadow-card);
+  --good-muted: var(--tb-good-soft);
+  --bad-muted: var(--tb-bad-soft);
+
+  font-family: var(--tb-font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 8% -12%, rgba(53, 214, 196, 0.07), transparent 62%),
+    radial-gradient(900px 460px at 100% -4%, rgba(76, 201, 240, 0.05), transparent 58%),
+    var(--tb-canvas);
+  color: var(--tb-text);
+  font-family: var(--tb-font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--tb-text);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1rem; }
+h4 { font-size: 0.9rem; }
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code,
+pre {
+  font-family: var(--tb-font-mono);
+}
+
+::selection {
+  background: rgba(53, 214, 196, 0.28);
+  color: #f6fffd;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tb-accent);
+  outline-offset: 2px;
+}
+
+/* Slim, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #243349 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c2a3e;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3b52;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}

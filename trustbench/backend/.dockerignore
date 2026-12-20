@@ -1,0 +1,14 @@
+.venv
+.env
+.env.*
+!.env.example
+!.env.production.example
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.db
+*.db-wal
+*.db-shm
+tests
+run_test.bat

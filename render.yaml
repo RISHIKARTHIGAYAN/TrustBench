@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: trustbench-backend
+    runtime: docker
+    dockerfilePath: ./trustbench/backend/Dockerfile
+    dockerContext: ./trustbench/backend
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: trustbench-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_PATH
+        value: /data/trustbench_experiments.db
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false

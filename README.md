@@ -1,5 +1,7 @@
 # TrustBench — Document AI Reliability & Evaluation Platform
 
+[![CI](https://github.com/RISHIKARTHIGAYAN/TrustBench/actions/workflows/ci.yml/badge.svg)](https://github.com/RISHIKARTHIGAYAN/TrustBench/actions/workflows/ci.yml)
+
 **TrustBench** is a multi-tenant Document AI Reliability & Evaluation Platform for benchmarking OCR engines under controlled image capture degradations using **synthetic KYC documents only**.
 
 ## Key Capabilities
@@ -37,9 +39,10 @@ See [system-architecture.md](docs/architecture/system-architecture.md) for the f
   ```
   Configure `trustbench-dashboard/.env.local` with `VITE_API_BASE_URL=http://localhost:8001`.
 
-## Testing
-- **Backend**: `cd trustbench\backend; .\.venv\Scripts\python.exe -m pytest -q` (**72 passed, 1 skipped**)
-- **Frontend**: `cd trustbench-dashboard; npm run lint; npm run build` (**0 warnings, 0 errors**)
+## Testing & CI
+Automated checks run via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push and pull request to `main`:
+- **Backend (`pytest -q`)**: `cd trustbench/backend; .\.venv\Scripts\python.exe -m pytest -q` (**72 passed, 1 skipped**)
+- **Frontend (`npm run lint; npm run build`)**: `cd trustbench-dashboard; npm run lint; npm run build` (**0 warnings, 0 errors**)
 
 ## Limitations & Disclaimer
 - Synthetic KYC documents are for controlled robustness benchmarking only and do **not** constitute production KYC validation.
